@@ -22,10 +22,12 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'WearOS Tapper Game',
       theme: ThemeData(
-        // Use a vibrant color for a game aesthetic.
-        primarySwatch: _primaryColor,
+        // use a dark color scheme (keeps controls readable) and force black backgrounds
+        colorScheme: ColorScheme.fromSeed(seedColor: _primaryColor, brightness: Brightness.dark),
         useMaterial3: true,
-        // Define a general text theme for visibility on a small screen
+        scaffoldBackgroundColor: Colors.black,
+        dialogBackgroundColor: Colors.black,
+        // keep a compact text theme; colors will be derived from the dark color scheme
         textTheme: const TextTheme(
           displayLarge: TextStyle(fontSize: 72.0, fontWeight: FontWeight.bold),
           headlineMedium: TextStyle(fontSize: 36.0, fontWeight: FontWeight.w300),
@@ -142,10 +144,23 @@ class _TapperGamePageState extends State<TapperGamePage> {
                         Flexible(
                           child: SingleChildScrollView(
                             child: Center(
-                              child: Text(
-                                'You scored $_counter taps in $_gameDurationSeconds seconds!',
+                              child: Text.rich(
+                                TextSpan(
+                                  style: TextStyle(fontSize: contentFont, color: Colors.white70),
+                                  children: [
+                                    const TextSpan(text: 'You scored '),
+                                    TextSpan(
+                                      text: '$_counter',
+                                      style: TextStyle(
+                                        // make the counter slightly larger than surrounding text
+                                        fontSize: contentFont * 1.5,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                                 textAlign: TextAlign.center,
-                                style: TextStyle(fontSize: contentFont, color: Colors.black87),
                               ),
                             ),
                           ),
